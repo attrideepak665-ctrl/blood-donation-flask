@@ -1,7 +1,7 @@
 # Blood Donation Website
 
 A Flask web app where people can register as blood donors and search donors by blood group and city.
-![Donor list](screenshots/donors.png)
+!README.md[Donor list](screenshots/donors.png)
 
 ## Features
 - Donor registration form with validation (name, age 18 to 65, blood group, city)
