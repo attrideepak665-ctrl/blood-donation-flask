@@ -1,0 +1,35 @@
+<h1>Registered Donors</h1>
+
+<form method="GET">
+    <select name="blood_group">
+        <option value="">All</option>
+        {% for g in groups %}
+            <option value="{{ g }}" {% if g == selected %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="city" value="{{ city }}" placeholder="City">
+    <button>Search</button>
+</form>
+
+{% if donors %}
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Blood group</th>
+            <th>City</th>
+        </tr>
+        {% for donor in donors %}
+            <tr>
+                <td>{{ donor[0] }}</td>
+                <td>{{ donor[1] }}</td>
+                <td>{{ donor[2] }}</td>
+                <td>{{ donor[3] }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No donors found for this search.</p>
+{% endif %}
+
+<p><a href="{{ url_for('register') }}">Register a donor</a></p>
